@@ -111,7 +111,7 @@ readinessProbe:  # 트래픽 수신 가능한지 (DB 연결 포함)
 - 18개 ConfigMap 패치 제거
 - 156개 자동화 테스트 통과
 
-> 상세: [MIGRATION_COMPLETE.md](../MIGRATION_COMPLETE.md)
+> 상세: [MIGRATION_COMPLETE.md](../MIGRATION_COMPLETE)
 
 ---
 
@@ -138,5 +138,5 @@ DB_PASSWORD, JWT_SECRET, GOOGLE_CLIENT_SECRET
 
 ## Related Pages
 
-- [Architecture Overview](Architecture.md)
-- [Requirements](Requirements.md)
+- [Architecture Overview](Architecture)
+- [Requirements](Requirements)
