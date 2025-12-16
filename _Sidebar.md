@@ -6,6 +6,7 @@
 **Architecture**
 - [Overview](Architecture)
 - [AWS](Architecture-AWS)
+- [Kubernetes](Architecture-K8s)
 - [CI/CD](Architecture-CICD)
 - [Security (VPC)](Architecture-VPC)
 - [Monitoring](Architecture-Monitoring)
