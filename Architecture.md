@@ -26,7 +26,7 @@ weAlist의 전체 시스템 아키텍처입니다.
 | **chat-service** | Go + Gin | 8001 | 실시간 메시징 (WebSocket) |
 | **noti-service** | Go + Gin | 8002 | 푸시 알림 (SSE) |
 | **storage-service** | Go + Gin | 8003 | 파일 스토리지 (S3/MinIO) |
-| **frontend** | React + Vite | 3000 | Web UI |
+| **ops-service** | Go + Gin | 8004 | 운영 대시보드 (메트릭, 로그 조회) |
 
 ---
 
@@ -53,25 +53,18 @@ weAlist의 전체 시스템 아키텍처입니다.
 
 ## Service Communication
 
-```
-┌─────────────┐
-│   Client    │
-└──────┬──────┘
-       │ HTTPS
-       ▼
-┌─────────────┐
-│   Istio     │ ─── mTLS Termination
-│   Gateway   │     (Gateway API + HTTPRoute)
-└──────┬──────┘
-       │
-       ├── /svc/auth/*     → auth-service:8080
-       ├── /svc/user/*     → user-service:8081
-       ├── /svc/board/*    → board-service:8000
-       ├── /svc/chat/*     → chat-service:8001
-       ├── /svc/noti/*     → noti-service:8002
-       ├── /svc/storage/*  → storage-service:8003
-       └── /*              → frontend:80
-```
+![Service Communication](https://raw.githubusercontent.com/OrangesCloud/wealist-project-advanced-k8s/main/docs/images/wealist_service_communication.drawio.svg)
+
+| Path | Service | Port |
+|------|---------|------|
+| `/svc/auth/*` | auth-service | 8080 |
+| `/svc/user/*` | user-service | 8081 |
+| `/svc/board/*` | board-service | 8000 |
+| `/svc/chat/*` | chat-service | 8001 |
+| `/svc/noti/*` | noti-service | 8002 |
+| `/svc/storage/*` | storage-service | 8003 |
+| `/svc/ops/*` | ops-service | 8004 |
+| `/*` | frontend (CloudFront) | - |
 
 ### Internal Communication
 
