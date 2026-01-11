@@ -111,5 +111,5 @@ RDS/ElastiCache (Private Subnet - DB)
 
 ## Related Pages
 
-- [Architecture Overview](Architecture.md)
-- [AWS Architecture](Architecture-AWS.md)
+- [Architecture Overview](Architecture)
+- [AWS Architecture](Architecture-AWS)

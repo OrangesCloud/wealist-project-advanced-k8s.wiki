@@ -86,5 +86,5 @@ weAlist의 비즈니스 플로우입니다.
 
 ## Related Pages
 
-- [Requirements](Requirements.md)
-- [Architecture Overview](Architecture.md)
+- [Requirements](Requirements)
+- [Architecture Overview](Architecture)

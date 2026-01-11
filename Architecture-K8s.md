@@ -374,8 +374,8 @@ readinessProbe:
 
 ## Related Pages
 
-- [Architecture Overview](Architecture.md)
-- [AWS Architecture](Architecture-AWS.md)
-- [Security (VPC)](Architecture-VPC.md)
-- [CI/CD Pipeline](Architecture-CICD.md)
-- [Monitoring Stack](Architecture-Monitoring.md)
+- [Architecture Overview](Architecture)
+- [AWS Architecture](Architecture-AWS)
+- [Security (VPC)](Architecture-VPC)
+- [CI/CD Pipeline](Architecture-CICD)
+- [Monitoring Stack](Architecture-Monitoring)

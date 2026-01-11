@@ -91,6 +91,6 @@ terraform/prod/
 
 ## Related Pages
 
-- [Architecture Overview](Architecture.md)
-- [Security (VPC)](Architecture-VPC.md)
-- [CI/CD Pipeline](Architecture-CICD.md)
+- [Architecture Overview](Architecture)
+- [Security (VPC)](Architecture-VPC)
+- [CI/CD Pipeline](Architecture-CICD)

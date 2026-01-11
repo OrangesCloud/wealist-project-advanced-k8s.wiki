@@ -8,7 +8,7 @@ weAlist의 전체 시스템 아키텍처입니다.
 
 ![AWS Architecture](https://raw.githubusercontent.com/OrangesCloud/wealist-project-advanced-k8s/main/docs/images/wealist_aws_arch_v2.png)
 
-> AWS 인프라 상세: [Architecture-AWS](Architecture-AWS.md)
+> AWS 인프라 상세: [Architecture-AWS](Architecture-AWS)
 
 ---
 
@@ -34,7 +34,7 @@ weAlist의 전체 시스템 아키텍처입니다.
 
 ![K8s Workloads](https://raw.githubusercontent.com/OrangesCloud/wealist-project-advanced-k8s/main/docs/images/wealist_k8s_workloads.png)
 
-> K8s 플랫폼 상세: [Architecture-K8s](Architecture-K8s.md)
+> K8s 플랫폼 상세: [Architecture-K8s](Architecture-K8s)
 
 ---
 
@@ -83,8 +83,8 @@ weAlist의 전체 시스템 아키텍처입니다.
 
 ## Related Pages
 
-- [AWS Architecture](Architecture-AWS.md)
-- [Kubernetes Architecture](Architecture-K8s.md)
-- [CI/CD Pipeline](Architecture-CICD.md)
-- [Security (VPC)](Architecture-VPC.md)
-- [Monitoring Stack](Architecture-Monitoring.md)
+- [AWS Architecture](Architecture-AWS)
+- [Kubernetes Architecture](Architecture-K8s)
+- [CI/CD Pipeline](Architecture-CICD)
+- [Security (VPC)](Architecture-VPC)
+- [Monitoring Stack](Architecture-Monitoring)
