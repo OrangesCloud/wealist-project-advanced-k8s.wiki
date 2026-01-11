@@ -44,10 +44,10 @@ weAlist의 전체 시스템 아키텍처입니다.
 |-----------|------------|-------------|
 | **Database** | PostgreSQL 17 | 6개 DB (서비스별 분리) |
 | **Cache** | Redis 7.2 | 캐시, 토큰 저장소 |
-| **Object Storage** | MinIO | S3 호환 스토리지 |
-| **Video** | LiveKit + Coturn | WebRTC SFU, TURN/STUN |
-| **API Gateway** | NGINX Ingress | 라우팅, TLS 종료 |
-| **Monitoring** | Prometheus + Loki + Grafana | 메트릭/로그/대시보드 |
+| **Object Storage** | S3 / MinIO | 파일 스토리지 |
+| **API Gateway** | Istio Gateway API | HTTPRoute 기반 라우팅 |
+| **Service Mesh** | Istio 1.24.0 | mTLS, AuthorizationPolicy |
+| **Monitoring** | Prometheus + Grafana + Loki + OTEL + Tempo | 메트릭/로그/트레이싱 |
 
 ---
 
@@ -60,23 +60,24 @@ weAlist의 전체 시스템 아키텍처입니다.
        │ HTTPS
        ▼
 ┌─────────────┐
-│   NGINX     │ ─── TLS Termination
-│   Ingress   │
+│   Istio     │ ─── mTLS Termination
+│   Gateway   │     (Gateway API + HTTPRoute)
 └──────┬──────┘
        │
-       ├── /api/auth     → auth-service:8080
-       ├── /api/users    → user-service:8081
-       ├── /api/boards   → board-service:8000
-       ├── /api/chats    → chat-service:8001
-       ├── /api/notifications → noti-service:8002
-       ├── /api/storage  → storage-service:8003
-       └── /ws/*         → WebSocket proxy
+       ├── /svc/auth/*     → auth-service:8080
+       ├── /svc/user/*     → user-service:8081
+       ├── /svc/board/*    → board-service:8000
+       ├── /svc/chat/*     → chat-service:8001
+       ├── /svc/noti/*     → noti-service:8002
+       ├── /svc/storage/*  → storage-service:8003
+       └── /*              → frontend:80
 ```
 
 ### Internal Communication
 
-- **External**: JWT Bearer token in `Authorization` header
-- **Internal**: Services call each other via `/internal/*` endpoints
+- **External**: JWT Bearer token in `Authorization` header (Istio RequestAuthentication 검증)
+- **Internal**: mTLS로 암호화, AuthorizationPolicy로 접근 제어
+- **Service Discovery**: Kubernetes DNS (`{service}.{namespace}.svc.cluster.local`)
 
 ---
 
