@@ -6,7 +6,7 @@ weAlist의 전체 시스템 아키텍처입니다.
 
 ## AWS Architecture (대표)
 
-![AWS Architecture](../images/wealist_aws_arch_v2.png)
+![AWS Architecture](https://raw.githubusercontent.com/OrangesCloud/wealist-project-advanced-k8s/main/docs/images/wealist_aws_arch_v2.png)
 
 > AWS 인프라 상세: [Architecture-AWS](Architecture-AWS.md)
 
@@ -14,7 +14,7 @@ weAlist의 전체 시스템 아키텍처입니다.
 
 ## Microservices Architecture
 
-![Microservices](../images/wealist_microservices.png)
+![Microservices](https://raw.githubusercontent.com/OrangesCloud/wealist-project-advanced-k8s/main/docs/images/wealist_microservices.png)
 
 ### 서비스 구성
 
@@ -32,7 +32,7 @@ weAlist의 전체 시스템 아키텍처입니다.
 
 ## Kubernetes Workloads
 
-![K8s Workloads](../images/wealist_k8s_workloads.png)
+![K8s Workloads](https://raw.githubusercontent.com/OrangesCloud/wealist-project-advanced-k8s/main/docs/images/wealist_k8s_workloads.png)
 
 > K8s 플랫폼 상세: [Architecture-K8s](Architecture-K8s.md)
 
