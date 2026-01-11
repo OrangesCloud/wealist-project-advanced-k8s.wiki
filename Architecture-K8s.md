@@ -6,14 +6,14 @@ weAlist의 Kubernetes 플랫폼 아키텍처입니다.
 
 ## Cluster Overview
 
-![EKS Cluster Architecture](https://raw.githubusercontent.com/OrangesCloud/wealist-project-advanced-k8s/main/docs/images/wealist_k8s_cluster.png)
+![EKS Cluster Architecture](../images/wealist_k8s_cluster.png)
 
 ### Node Configuration
 
-| Type | Instance | vCPU | Memory | 용도 |
-|------|----------|------|--------|------|
-| **App Nodes** | t3.medium | 2 | 4 GiB | 애플리케이션 워크로드 |
-| **DB Nodes** | t3.large | 2 | 8 GiB | StatefulSet (개발 환경) |
+| Type          | Instance  | vCPU | Memory | 용도                    |
+| ------------- | --------- | ---- | ------ | ----------------------- |
+| **App Nodes** | t3.medium | 2    | 4 GiB  | 애플리케이션 워크로드   |
+| **DB Nodes**  | t3.large  | 2    | 8 GiB  | StatefulSet (개발 환경) |
 
 > **Production**: Managed Node Groups + Spot Instances 혼합 권장
 
@@ -34,43 +34,43 @@ weAlist의 Kubernetes 플랫폼 아키텍처입니다.
 │  └──────────────┘  └──────────────┘  └──────────────┘  │
 │                                                         │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
-│  │    argocd    │  │  monitoring  │  │ ingress-nginx│  │
+│  │    argocd    │  │  monitoring  │  │ istio-system │  │
 │  │              │  │              │  │              │  │
-│  │ - Argo CD    │  │ - Prometheus │  │ - Ingress    │  │
-│  │ - App of Apps│  │ - Grafana    │  │ - Controller │  │
-│  │              │  │ - Loki       │  │              │  │
+│  │ - Argo CD    │  │ - Prometheus │  │ - Istiod     │  │
+│  │ - App of Apps│  │ - Grafana    │  │ - Gateway    │  │
+│  │              │  │ - Loki       │  │ - Kiali      │  │
 │  └──────────────┘  └──────────────┘  └──────────────┘  │
 └────────────────────────────────────────────────────────┘
 ```
 
-| Namespace | 용도 | 환경 |
-|-----------|------|------|
-| `wealist-kind-local` | Kind 로컬 개발 | Local |
-| `wealist-dev` | 개발/테스트 | Dev |
-| `wealist-staging` | 스테이징 | Staging |
-| `wealist-prod` | 운영 | Production |
-| `argocd` | GitOps CD | Shared |
-| `monitoring` | 모니터링 스택 | Shared |
-| `ingress-nginx` | Ingress Controller | Shared |
+| Namespace            | 용도               | 환경       |
+| -------------------- | ------------------ | ---------- |
+| `wealist-kind-local` | Kind 로컬 개발     | Local      |
+| `wealist-dev`        | 개발/테스트        | Dev        |
+| `wealist-staging`    | 스테이징           | Staging    |
+| `wealist-prod`       | 운영               | Production |
+| `argocd`             | GitOps CD          | Shared     |
+| `monitoring`         | 모니터링 스택      | Shared     |
+| `istio-system`       | Service Mesh (Istio Sidecar) | Shared     |
+| `external-secrets`   | ESO (AWS Secrets Manager) | Shared     |
 
 ---
 
 ## Workload Architecture
 
-![Kubernetes Workloads](https://raw.githubusercontent.com/OrangesCloud/wealist-project-advanced-k8s/main/docs/images/wealist_k8s_workloads.png)
+![Kubernetes Workloads](../images/wealist_k8s_workloads.png)
 
 ### Service Ports
 
-| Service | Port | Target Port | Type |
-|---------|------|-------------|------|
-| auth-service | 8080 | 8080 | ClusterIP |
-| user-service | 8081 | 8081 | ClusterIP |
-| board-service | 8000 | 8000 | ClusterIP |
-| chat-service | 8001 | 8001 | ClusterIP |
-| noti-service | 8002 | 8002 | ClusterIP |
-| storage-service | 8003 | 8003 | ClusterIP |
-| video-service | 8004 | 8004 | ClusterIP |
-| frontend | 80 | 80 | ClusterIP |
+| Service         | Port | Target Port | Type      |
+| --------------- | ---- | ----------- | --------- |
+| auth-service    | 8080 | 8080        | ClusterIP |
+| user-service    | 8081 | 8081        | ClusterIP |
+| board-service   | 8000 | 8000        | ClusterIP |
+| chat-service    | 8001 | 8001        | ClusterIP |
+| noti-service    | 8002 | 8002        | ClusterIP |
+| storage-service | 8003 | 8003        | ClusterIP |
+| frontend        | 80   | 80          | ClusterIP |
 
 ---
 
@@ -80,7 +80,7 @@ weAlist의 Kubernetes 플랫폼 아키텍처입니다.
 helm/
 ├── environments/              # 환경별 Values
 │   ├── base.yaml              # 공통 설정
-│   ├── local-kind.yaml        # Kind 로컬
+│   ├── localhost.yaml        # Kind 로컬
 │   ├── local-ubuntu.yaml      # Ubuntu 개발서버
 │   ├── dev.yaml               # AWS Dev
 │   ├── staging.yaml           # AWS Staging
@@ -95,7 +95,6 @@ helm/
     ├── chat-service/
     ├── noti-service/
     ├── storage-service/
-    ├── video-service/
     └── frontend/
 ```
 
@@ -111,20 +110,92 @@ base.yaml (공통 설정 덮어씀)
 
 ---
 
+## Service Mesh (Istio Sidecar)
+
+Istio 1.24.0 Sidecar 모드를 사용하여 서비스 메시를 구성합니다.
+
+### 컴포넌트
+
+| Component | 역할 | 위치 |
+|-----------|------|------|
+| **Envoy Sidecar** | L4/L7 프록시, mTLS | 각 Pod 내부 |
+| **istiod** | Control Plane | istio-system |
+| **Ingress Gateway** | 외부 트래픽 진입점 | istio-system |
+| **Kiali** | 서비스 메시 시각화 | istio-system |
+
+### mTLS 설정
+
+```yaml
+# PeerAuthentication - 네임스페이스 레벨
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: wealist-prod
+spec:
+  mtls:
+    mode: STRICT  # Production
+    # mode: PERMISSIVE  # Development
+```
+
+### AuthorizationPolicy
+
+서비스 간 통신 제어:
+
+```yaml
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: board-service-policy
+spec:
+  selector:
+    matchLabels:
+      app: board-service
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - cluster.local/ns/wealist-prod/sa/frontend
+        - cluster.local/ns/istio-system/sa/istio-ingressgateway
+```
+
+### Gateway API (HTTPRoute)
+
+```yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: wealist-routes
+spec:
+  parentRefs:
+  - name: istio-ingressgateway
+    namespace: istio-system
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /svc/board
+    backendRefs:
+    - name: board-service
+      port: 8000
+```
+
+---
+
 ## Resource Management
 
 ### Requests & Limits 정책
 
-| Service | CPU Request | CPU Limit | Memory Request | Memory Limit |
-|---------|-------------|-----------|----------------|--------------|
-| auth-service | 100m | 500m | 256Mi | 512Mi |
-| user-service | 50m | 200m | 64Mi | 256Mi |
-| board-service | 50m | 200m | 64Mi | 256Mi |
-| chat-service | 50m | 200m | 64Mi | 256Mi |
-| noti-service | 50m | 200m | 64Mi | 256Mi |
-| storage-service | 50m | 200m | 64Mi | 256Mi |
-| video-service | 100m | 500m | 128Mi | 512Mi |
-| frontend | 50m | 200m | 64Mi | 256Mi |
+| Service         | CPU Request | CPU Limit | Memory Request | Memory Limit |
+| --------------- | ----------- | --------- | -------------- | ------------ |
+| auth-service    | 100m        | 500m      | 256Mi          | 512Mi        |
+| user-service    | 50m         | 200m      | 64Mi           | 256Mi        |
+| board-service   | 50m         | 200m      | 64Mi           | 256Mi        |
+| chat-service    | 50m         | 200m      | 64Mi           | 256Mi        |
+| noti-service    | 50m         | 200m      | 64Mi           | 256Mi        |
+| storage-service | 50m         | 200m      | 64Mi           | 256Mi        |
+| frontend        | 50m         | 200m      | 64Mi           | 256Mi        |
 
 ### Autoscaling (HPA)
 
@@ -136,12 +207,12 @@ spec:
   minReplicas: 2
   maxReplicas: 10
   metrics:
-  - type: Resource
-    resource:
-      name: cpu
-      target:
-        type: Utilization
-        averageUtilization: 70
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
 ```
 
 ---
@@ -210,35 +281,38 @@ spec:
 
 ### Pod Security Standards
 
-| Level | 적용 환경 | 설명 |
-|-------|----------|------|
-| **Privileged** | - | 사용 안함 |
-| **Baseline** | dev, staging | 기본 보안 |
-| **Restricted** | prod | 최소 권한 원칙 |
+| Level          | 적용 환경    | 설명           |
+| -------------- | ------------ | -------------- |
+| **Privileged** | -            | 사용 안함      |
+| **Baseline**   | dev, staging | 기본 보안      |
+| **Restricted** | prod         | 최소 권한 원칙 |
 
-### Network Policies (Phase 2)
+### Network Policies (Istio AuthorizationPolicy)
+
+Istio AuthorizationPolicy를 통해 서비스 간 통신을 L7 레벨에서 제어합니다.
 
 ```yaml
-# 예시: board-service는 user-service만 호출 가능
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
+# 예시: board-service는 frontend, auth, user, noti만 호출 허용
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
 metadata:
-  name: board-service-egress
+  name: board-service-policy
+  namespace: wealist-prod
 spec:
-  podSelector:
+  selector:
     matchLabels:
       app: board-service
-  policyTypes:
-  - Egress
-  egress:
-  - to:
-    - podSelector:
-        matchLabels:
-          app: user-service
-    - podSelector:
-        matchLabels:
-          app: postgres
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - cluster.local/ns/wealist-prod/sa/frontend
+        - cluster.local/ns/wealist-prod/sa/auth-service
+        - cluster.local/ns/istio-system/sa/istio-ingressgateway
 ```
+
+> **Note**: Kubernetes NetworkPolicy 대신 Istio AuthorizationPolicy 사용으로 mTLS 기반 서비스 인증이 가능합니다.
 
 ---
 
@@ -246,9 +320,9 @@ spec:
 
 ### Probe 설정
 
-| Probe | Path | 용도 |
-|-------|------|------|
-| **Liveness** | `/health/live` | Pod 재시작 여부 결정 |
+| Probe         | Path            | 용도                  |
+| ------------- | --------------- | --------------------- |
+| **Liveness**  | `/health/live`  | Pod 재시작 여부 결정  |
 | **Readiness** | `/health/ready` | 트래픽 수신 여부 결정 |
 
 ```yaml
@@ -300,8 +374,8 @@ readinessProbe:
 
 ## Related Pages
 
-- [Architecture Overview](Architecture)
-- [AWS Architecture](Architecture-AWS)
-- [Security (VPC)](Architecture-VPC)
-- [CI/CD Pipeline](Architecture-CICD)
-- [Monitoring Stack](Architecture-Monitoring)
+- [Architecture Overview](Architecture.md)
+- [AWS Architecture](Architecture-AWS.md)
+- [Security (VPC)](Architecture-VPC.md)
+- [CI/CD Pipeline](Architecture-CICD.md)
+- [Monitoring Stack](Architecture-Monitoring.md)

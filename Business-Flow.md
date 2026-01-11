@@ -6,7 +6,7 @@ weAlist의 비즈니스 플로우입니다.
 
 ## Business Flow Diagram
 
-![Business Flow](https://raw.githubusercontent.com/OrangesCloud/wealist-project-advanced-k8s/main/docs/images/wealist_business.png)
+![Business Flow](../images/wealist_business.png)
 
 ---
 
@@ -41,11 +41,10 @@ weAlist의 비즈니스 플로우입니다.
 - 파일 공유
 - 버전 관리
 
-### 6. 영상통화
-- 1:1 통화
-- 그룹 통화
-- 화면 공유
-- 녹화
+### 6. 운영 대시보드 (ops-portal)
+- 서비스 상태 모니터링
+- 메트릭 시각화
+- 로그 조회
 
 ---
 
@@ -58,7 +57,7 @@ weAlist의 비즈니스 플로우입니다.
 3. 프로젝트 생성
 4. 팀원 초대
 5. 보드/태스크 작업
-6. 채팅/영상통화로 협업
+6. 채팅으로 협업
 ```
 
 ### 기존 사용자
@@ -81,11 +80,11 @@ weAlist의 비즈니스 플로우입니다.
 | **댓글 작성** | board → noti (알림 발송) |
 | **채팅** | chat → noti (알림) |
 | **파일 업로드** | storage → S3 |
-| **영상통화** | video → LiveKit |
+| **모니터링** | ops-portal → Prometheus, Grafana |
 
 ---
 
 ## Related Pages
 
-- [Requirements](Requirements)
-- [Architecture Overview](Architecture)
+- [Requirements](Requirements.md)
+- [Architecture Overview](Architecture.md)

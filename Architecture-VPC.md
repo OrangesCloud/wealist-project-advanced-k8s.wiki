@@ -6,7 +6,7 @@ weAlist의 네트워크 및 보안 아키텍처입니다.
 
 ## Traffic Flow
 
-![Traffic Flow](https://raw.githubusercontent.com/OrangesCloud/wealist-project-advanced-k8s/main/docs/images/wealist_vpc_security_aws-Traffic%20Flow.png)
+![Traffic Flow](../images/wealist_vpc_security_aws-Traffic%20Flow.png)
 
 ### Traffic Flow Reference
 
@@ -24,7 +24,7 @@ weAlist의 네트워크 및 보안 아키텍처입니다.
 
 ## Security Groups
 
-![Security Groups](https://raw.githubusercontent.com/OrangesCloud/wealist-project-advanced-k8s/main/docs/images/wealist_vpc_security_aws-Security%20Groups.png)
+![Security Groups](../images/wealist_vpc_security_aws-Security%20Groups.png)
 
 ### Security Group Rules
 
@@ -45,7 +45,6 @@ weAlist의 네트워크 및 보안 아키텍처입니다.
 | chat-service | 8001 | Real-time messaging |
 | noti-service | 8002 | Push notifications |
 | storage-service | 8003 | File storage |
-| video-service | 8004 | Video calls |
 | frontend | 3000 | Web UI |
 
 ---
@@ -94,7 +93,7 @@ RDS/ElastiCache (Private Subnet - DB)
 - Network ACLs
 
 ### Application Security
-- mTLS with Istio (Phase 3)
+- mTLS with Istio Sidecar (1.24.0) ✅
 - JWT token validation
 - RBAC in Kubernetes
 
@@ -112,5 +111,5 @@ RDS/ElastiCache (Private Subnet - DB)
 
 ## Related Pages
 
-- [Architecture Overview](Architecture)
-- [AWS Architecture](Architecture-AWS)
+- [Architecture Overview](Architecture.md)
+- [AWS Architecture](Architecture-AWS.md)

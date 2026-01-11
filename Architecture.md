@@ -6,15 +6,15 @@ weAlist의 전체 시스템 아키텍처입니다.
 
 ## AWS Architecture (대표)
 
-![AWS Architecture](https://raw.githubusercontent.com/OrangesCloud/wealist-project-advanced-k8s/main/docs/images/wealist_aws_arch_v2.png)
+![AWS Architecture](../images/wealist_aws_arch_v2.png)
 
-> AWS 인프라 상세: [Architecture-AWS](Architecture-AWS)
+> AWS 인프라 상세: [Architecture-AWS](Architecture-AWS.md)
 
 ---
 
 ## Microservices Architecture
 
-![Microservices](https://raw.githubusercontent.com/OrangesCloud/wealist-project-advanced-k8s/main/docs/images/wealist_microservices.png)
+![Microservices](../images/wealist_microservices.png)
 
 ### 서비스 구성
 
@@ -26,16 +26,15 @@ weAlist의 전체 시스템 아키텍처입니다.
 | **chat-service** | Go + Gin | 8001 | 실시간 메시징 (WebSocket) |
 | **noti-service** | Go + Gin | 8002 | 푸시 알림 (SSE) |
 | **storage-service** | Go + Gin | 8003 | 파일 스토리지 (S3/MinIO) |
-| **video-service** | Go + Gin | 8004 | 영상통화 (LiveKit) |
 | **frontend** | React + Vite | 3000 | Web UI |
 
 ---
 
 ## Kubernetes Workloads
 
-![K8s Workloads](https://raw.githubusercontent.com/OrangesCloud/wealist-project-advanced-k8s/main/docs/images/wealist_k8s_workloads.png)
+![K8s Workloads](../images/wealist_k8s_workloads.png)
 
-> K8s 플랫폼 상세: [Architecture-K8s](Architecture-K8s)
+> K8s 플랫폼 상세: [Architecture-K8s](Architecture-K8s.md)
 
 ---
 
@@ -43,7 +42,7 @@ weAlist의 전체 시스템 아키텍처입니다.
 
 | Component | Technology | Description |
 |-----------|------------|-------------|
-| **Database** | PostgreSQL 17 | 7개 DB (서비스별 분리) |
+| **Database** | PostgreSQL 17 | 6개 DB (서비스별 분리) |
 | **Cache** | Redis 7.2 | 캐시, 토큰 저장소 |
 | **Object Storage** | MinIO | S3 호환 스토리지 |
 | **Video** | LiveKit + Coturn | WebRTC SFU, TURN/STUN |
@@ -71,7 +70,6 @@ weAlist의 전체 시스템 아키텍처입니다.
        ├── /api/chats    → chat-service:8001
        ├── /api/notifications → noti-service:8002
        ├── /api/storage  → storage-service:8003
-       ├── /api/video    → video-service:8004
        └── /ws/*         → WebSocket proxy
 ```
 
@@ -84,8 +82,8 @@ weAlist의 전체 시스템 아키텍처입니다.
 
 ## Related Pages
 
-- [AWS Architecture](Architecture-AWS)
-- [Kubernetes Architecture](Architecture-K8s)
-- [CI/CD Pipeline](Architecture-CICD)
-- [Security (VPC)](Architecture-VPC)
-- [Monitoring Stack](Architecture-Monitoring)
+- [AWS Architecture](Architecture-AWS.md)
+- [Kubernetes Architecture](Architecture-K8s.md)
+- [CI/CD Pipeline](Architecture-CICD.md)
+- [Security (VPC)](Architecture-VPC.md)
+- [Monitoring Stack](Architecture-Monitoring.md)
