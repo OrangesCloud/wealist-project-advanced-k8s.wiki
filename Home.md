@@ -2,7 +2,7 @@
 
 Production-ready 마이크로서비스 아키텍처로 구현된 협업 프로젝트 관리 플랫폼입니다.
 
-![Architecture Overview](https://raw.githubusercontent.com/OrangesCloud/wealist-project-advanced-k8s/main/docs/images/wealist_k8s_monitoring.png)
+![Architecture Overview](https://raw.githubusercontent.com/OrangesCloud/wealist-project-advanced-k8s/main/docs/images/wealist_aws_arch_v2.png)
 
 ---
 

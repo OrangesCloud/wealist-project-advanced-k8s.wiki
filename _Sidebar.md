@@ -27,5 +27,10 @@
 
 ---
 
+**Troubleshooting**
+- [Troubleshooting](Troubleshooting)
+
+---
+
 **Team**
 - [Roles & Contributions](Team)
